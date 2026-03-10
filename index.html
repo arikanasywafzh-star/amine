@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Message From Wawa</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:linear-gradient(#0f1c3f,#1e3a7a,#2f5fb3);
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* container */
+
+.container{
+position:relative;
+z-index:3;
+margin-top:120px;
+padding:20px;
+animation:fade 1.2s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* tombol */
+
+button{
+padding:14px 28px;
+font-size:17px;
+border:none;
+border-radius:25px;
+background:white;
+color:#1f3f75;
+cursor:pointer;
+margin-top:20px;
+transition:transform 0.2s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* bintang */
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2;}
+to{opacity:1;}
+}
+
+/* hati naik */
+
+.heart{
+position:absolute;
+bottom:0;
+font-size:16px;
+animation:rise 6s linear infinite;
+opacity:0.8;
+}
+
+@keyframes rise{
+0%{transform:translateY(0); opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-600px); opacity:0;}
+}
+
+/* Eiffel Tower */
+
+.tower{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:220px;
+z-index:1;
+}
+
+.tower-line{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:12px;
+height:220px;
+background:#0a1f44;
+border-radius:6px;
+}
+
+.tower-base{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:120px;
+height:100px;
+border-bottom:20px solid #0a1f44;
+border-left:20px solid transparent;
+border-right:20px solid transparent;
+}
+
+/* lampu */
+
+.light{
+position:absolute;
+width:5px;
+height:5px;
+background:#ffd86b;
+border-radius:50%;
+animation:blink 1.5s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- bintang -->
+
+<div class="star" style="top:10%; left:20%"></div>
+<div class="star" style="top:30%; left:40%"></div>
+<div class="star" style="top:15%; left:70%"></div>
+<div class="star" style="top:45%; left:85%"></div>
+<div class="star" style="top:35%; left:10%"></div>
+<div class="star" style="top:60%; left:55%"></div>
+
+<!-- Eiffel Tower -->
+
+<div class="tower">
+<div class="tower-line"></div>
+<div class="tower-base"></div>
+
+<div class="light" style="bottom:40px; left:55px"></div>
+<div class="light" style="bottom:80px; left:65px"></div>
+<div class="light" style="bottom:120px; left:60px"></div>
+<div class="light" style="bottom:160px; left:55px"></div>
+</div>
+
+<div class="container" id="content">
+
+<h1>Hello from Indonesia</h1>
+<p>This small page was made for someone studying in Paris.</p>
+
+<button onclick="next()">Open message</button>
+
+</div>
+
+<script>
+
+function next(){
+document.getElementById("content").innerHTML = `
+<div class="container">
+<h2>Studying far from home is not easy.</h2>
+<p>But you are doing something brave.</p>
+
+<button onclick="next2()">Continue</button>
+</div>
+`
+}
+
+function next2(){
+document.getElementById("content").innerHTML = `
+<div class="container">
+<h2>Even when university feels heavy</h2>
+<p>Please remember that someone far away believes in you.</p>
+
+<button onclick="next3()">One more thing</button>
+</div>
+`
+}
+
+function next3(){
+document.getElementById("content").innerHTML = `
+<div class="container">
+<h2>Keep going.</h2>
+
+<p>Paris is lucky to have you studying there.</p>
+<p>And Wawa is cheering for you from Indonesia.</p>
+
+<h3>- Wawa</h3>
+</div>
+`
+}
+
+/* hati naik */
+
+function createHeart(){
+let heart=document.createElement("div")
+heart.classList.add("heart")
+heart.innerHTML="♥"
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=(Math.random()*10+12)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+}
+
+setInterval(createHeart,900)
+
+</script>
+
+</body>
+</html>
